@@ -5,26 +5,33 @@
   "projects": {
     "ng-dash-kit": {
       "projectType": "library",
-      "root": "projects/ng-dash-kit",
-      "sourceRoot": "projects/ng-dash-kit/src",
+      "root": "projects/ktisys/ng-dash-kit",
+      "sourceRoot": "projects/ktisys/ng-dash-kit/src",
       "prefix": "lib",
       "architect": {
         "build": {
-          "builder": "@angular/build:ng-packagr",
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/ktisys/ng-dash-kit/ng-package.json"
+          },
           "configurations": {
             "production": {
-              "tsConfig": "projects/ng-dash-kit/tsconfig.lib.prod.json"
+              "tsConfig": "projects/ktisys/ng-dash-kit/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/ng-dash-kit/tsconfig.lib.json"
+              "tsConfig": "projects/ktisys/ng-dash-kit/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "tsConfig": "projects/ng-dash-kit/tsconfig.spec.json"
+            "tsConfig": "projects/ktisys/ng-dash-kit/tsconfig.spec.json",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ]
           }
         }
       }
